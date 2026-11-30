@@ -1,6 +1,7 @@
-FROM mediawiki:1.43.3
+FROM mediawiki:1.46.3
 
 ENV MW_HOME=/var/www/html
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 # download and add composer to path
 RUN set -x; \
@@ -10,10 +11,4 @@ RUN set -x; \
 # get extensions
 RUN set -x; \
     cd $MW_HOME/extensions \
-    && git clone --depth 1 -b REL1_39 https://github.com/wikimedia/mediawiki-extensions-TemplateStyles \ 
     && git clone --depth 1 https://github.com/Universal-Omega/PortableInfobox.git
-
-# install extensions
-RUN set -x; \
-    cd $MW_HOME/extensions/mediawiki-extensions-TemplateStyles \
-    && composer install --no-dev
